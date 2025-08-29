@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 require('dotenv').config();
+const path=require('path')
 
 const app = express();
 
@@ -9,13 +10,21 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // port
-const PORT=process.env.PORT || 5000;
+const PORT=process.env.PORT || 3000;
+
 
 // routes
+
+// chatbot ai
 const chatRoutes=require('./routes/chatRoutes')
 app.use('/api',chatRoutes)
+
+// style fetch
+const styleRoutes = require('./routes/styleRoutes'); // ✅ new
+app.use('/api/styles', styleRoutes);
 
 app.get('/api/hello', (req, res) => {
   res.json({ message: 'Backend is running!' });
